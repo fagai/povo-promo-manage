@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#171717" />
+  <path
+    d="M112 184a28 28 0 0 1 28-28h232a28 28 0 0 1 28 28v44a28 28 0 0 0 0 56v44a28 28 0 0 1-28 28H140a28 28 0 0 1-28-28v-44a28 28 0 0 0 0-56v-44Z"
+    fill="#facc15"
+  />
+  <line
+    x1="216"
+    y1="184"
+    x2="216"
+    y2="328"
+    stroke="#171717"
+    stroke-width="14"
+    stroke-dasharray="16 18"
+    stroke-linecap="round"
+  />
+  <rect x="256" y="216" width="100" height="22" rx="11" fill="#171717" />
+  <rect x="256" y="264" width="68" height="22" rx="11" fill="#171717" opacity="0.72" />
+</svg>
