@@ -55,8 +55,8 @@ export function GuideDialog({
 }: GuideDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-md">
-        <DialogHeader>
+      <DialogContent className="flex max-h-[85dvh] flex-col overflow-hidden sm:max-w-md">
+        <DialogHeader className="shrink-0 pr-6">
           <DialogTitle className="flex items-center gap-2">
             <Smartphone className="size-4 text-primary" />
             povo プロモコード管理の使い方
@@ -66,7 +66,7 @@ export function GuideDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <ol className="grid gap-3 py-1">
+        <ol className="min-h-0 flex-1 space-y-2.5 overflow-y-auto py-1">
           {GUIDE_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
@@ -90,7 +90,7 @@ export function GuideDialog({
           })}
         </ol>
 
-        <DialogFooter>
+        <DialogFooter className="shrink-0">
           <Button
             onClick={() => onOpenChange(false)}
             className="h-10 w-full sm:h-8 sm:w-auto"
