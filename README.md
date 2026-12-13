@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# povo プロモコード管理
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+povo のプロモコードをブラウザの `localStorage` で管理できる、スマホ向けオフライン対応 PWA（Progressive Web App）です。
 
-Currently, two official plugins are available:
+## 主な機能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **プロモコード登録・連続入力**
+  - 特典内容（データ使い放題 / データボーナス各種プリセット＋自由入力）、利用可能回数、有効期限を登録できます。
+  - 「続けて登録」で特典・回数・期限を引き継いだまま複数コードを連続入力できます。
+- **ワンクッション付き利用＆回数管理**
+  - カード一覧ではコードを非表示にし、「利用する」ボタンから確認ダイアログを開いてコピー＆利用回数の記録を行います。
+  - 複数回使えるコードは進捗バーと残り回数で管理でき、上限に達すると自動的に「使用済み」へ移動します。
+  - 編集画面から利用した回数の調整、カードメニューから利用回数を1回戻す・未使用に戻す操作が可能です。
+- **有効期限管理＆カレンダー登録**
+  - 有効期限までの残り日数表示・7日以内の期限間近カウントに対応しています。
+  - `.ics` ファイル出力（7日前・前日のアラート付き）および Google カレンダー連携で期限リマインダーを登録できます。
+- **フィルター・並び替え**
+  - タブ切り替え（未使用 / 使用済み / 期限切れ / すべて）と並び替え（有効期限が近い順・登録順・残り回数順・タイトル順）に対応しています。
+- **JSON インポート / エクスポート**
+  - `localStorage` のデータを JSON ファイル保存・クリップボードコピーでバックアップし、追加・更新または全置換で復元できます。
+- **PWA / オフライン対応**
+  - ホーム画面に追加してアプリのように利用でき、ギガ切れやオフライン環境でも動作します。
 
-## React Compiler
+## 技術スタック
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: React 19 + TypeScript + Vite+ (`vp`)
+- **UI**: Tailwind CSS v4 + shadcn/ui (`@base-ui/react`) + Lucide Icons + Sonner
+- **PWA**: `vite-plugin-pwa` (Workbox)
+- **Storage**: Browser `localStorage`（外部サーバーへのデータ送信はありません）
 
-## Expanding the Oxlint configuration
+## 開発コマンド
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+```bash
+# 依存パッケージのインストール
+pnpm install
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+# 開発サーバー起動
+pnpm run dev
+
+# 型チェック & プロダクションビルド
+pnpm run build
+
+# ビルド結果のプレビュー
+pnpm run preview
+
+# リント
+pnpm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## データ保存について
+
+登録したプロモコードはすべてお使いのブラウザの `localStorage` のみに保存され、外部サーバーには送信されません。ブラウザのデータ削除や機種変更の際は、アプリ内の「JSON 入出力」からバックアップしてください。
